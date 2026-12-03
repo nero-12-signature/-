@@ -1,0 +1,17 @@
+from machine import UART
+import time
+
+# UART 설정
+uart = UART(3, 9600)
+
+while True:
+
+    # 테스트용 좌석 감지 데이터
+    # 1 = 사람 있음
+    # 0 = 사람 없음
+    data = "1010"
+
+    # 아두이노로 데이터 전송
+    uart.write(data)
+
+    time.sleep_ms(100)

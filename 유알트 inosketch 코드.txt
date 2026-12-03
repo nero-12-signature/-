@@ -1,0 +1,56 @@
+#include <Adafruit_NeoPixel.h>
+
+#define LED_PIN 6
+#define LED_COUNT 25
+
+Adafruit_NeoPixel strip(
+    LED_COUNT,
+    LED_PIN,
+    NEO_GRB + NEO_KHZ800
+);
+
+void setup() {
+    Serial.begin(9600);
+
+    strip.begin();
+    strip.clear();
+    strip.show();
+}
+
+void loop() {
+
+    // OpenMV에서 데이터 수신
+    if (Serial.available() >= 4) {
+
+        char data[4];
+
+        // 4개 좌석 데이터 읽기
+        for (int i = 0; i < 4; i++) {
+            data[i] = Serial.read();
+        }
+
+        // 좌석별 LED 색상 제어
+        for (int i = 0; i < 4; i++) {
+
+            if (data[i] == '1') {
+                // 사람이 있으면 빨간색
+                strip.setPixelColor(
+                    i,
+                    strip.Color(255, 0, 0)
+                );
+            }
+
+            else if (data[i] == '0') {
+                // 사람이 없으면 초록색
+                strip.setPixelColor(
+                    i,
+                    strip.Color(0, 255, 0)
+                );
+            }
+        }
+
+        // LED 매트릭스 출력
+        strip.show();
+    }
+}
+근데 그럼 카메라센서의 코드랑 합이 맞아야 돼? 내가 uart시리얼 통신으로 받는거면은 카메라코드는 uart로 싸ㅔㅘ줘야해?
